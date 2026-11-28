@@ -3,6 +3,9 @@
 	"name": "Lucy",
 	"patterns": [
 		{
+			"include": "#view"
+		},
+		{
 			"include": "#keywords"
 		},
 		{
@@ -58,6 +61,82 @@
 		}
 	],
 	"repository": {
+		"view": {
+			"comment": "view { ... } in a machine and view(name) { ... } in a state: HTML, with Lucy's {key} and {part(name)} values in it.",
+			"name": "meta.view.lucy",
+			"begin": "\\b(view)\\b(?:\\s*(\\()\\s*(\\w+)\\s*(\\)))?\\s*(\\{)",
+			"beginCaptures": {
+				"1": {
+					"name": "storage.type.class.lucy"
+				},
+				"2": {
+					"name": "punctuation.definition.parameters.begin.lucy"
+				},
+				"3": {
+					"name": "entity.name.type.class.lucy"
+				},
+				"4": {
+					"name": "punctuation.definition.parameters.end.lucy"
+				},
+				"5": {
+					"name": "punctuation.definition.block.lucy"
+				}
+			},
+			"end": "\\}",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.block.lucy"
+				}
+			},
+			"contentName": "meta.embedded.block.html",
+			"patterns": [
+				{
+					"include": "#view-value"
+				},
+				{
+					"include": "text.html.basic"
+				}
+			]
+		},
+		"view-value": {
+			"comment": "{key} or {part(name)} in a view.",
+			"name": "meta.embedded.expression.lucy",
+			"begin": "\\{",
+			"beginCaptures": {
+				"0": {
+					"name": "punctuation.section.embedded.begin.lucy"
+				}
+			},
+			"end": "\\}",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.section.embedded.end.lucy"
+				}
+			},
+			"patterns": [
+				{
+					"match": "\\b(part)\\s*(\\()\\s*(\\w+)\\s*(\\))",
+					"captures": {
+						"1": {
+							"name": "support.function.lucy"
+						},
+						"2": {
+							"name": "punctuation.definition.parameters.begin.lucy"
+						},
+						"3": {
+							"name": "entity.name.type.class.lucy"
+						},
+						"4": {
+							"name": "punctuation.definition.parameters.end.lucy"
+						}
+					}
+				},
+				{
+					"match": "\\w+",
+					"name": "variable.other.property.lucy"
+				}
+			]
+		},
 		"keywords": {
 			"patterns": [{
 				"name": "storage.modifier.lucy",
