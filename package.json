@@ -2,7 +2,7 @@
     "name": "lucylang",
     "displayName": "Lucy Language",
     "description": "Syntax highlighting for lucy",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "engines": {
         "vscode": "^1.36.0"
     },
@@ -32,7 +32,10 @@
             {
                 "language": "lucy",
                 "scopeName": "source.lucy",
-                "path": "./syntaxes/lucy.tmLanguage.json"
+                "path": "./syntaxes/lucy.tmLanguage.json",
+                "embeddedLanguages": {
+                    "meta.embedded.block.html": "html"
+                }
             },
             {
                 "scopeName": "markdown.lucy.codeblock",

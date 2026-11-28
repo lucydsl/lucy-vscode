@@ -4,6 +4,10 @@ All notable changes to the "lucy-language" extension will be documented in this 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## 0.5.0
+
+- Highlight views: `view { }` in a machine and `view(name) { }` in a state. The markup is highlighted as HTML, and its `{key}` and `{part(name)}` values as Lucy.
+
 ## 0.4.0
 
 - Highlight `append(key, spawn(...))` and `remove(key, value)`.
