@@ -1,0 +1,38 @@
+// liblucy 0.12: literals wherever a value goes, paths of any depth, input
+// defaults, ! on a key or a path, and clear, trim and each for lists.
+use './host.js' { linesOf }
+
+machine line {
+  input text
+  input kind(string) = 'plain'
+  input count = 0
+  input shown = true
+
+  initial state shown {}
+
+  view {
+    <li class="line" data-kind={kind} hidden={!shown}>{text}</li>
+  }
+}
+
+machine screen {
+  action wipe = clear(lines)
+
+  initial state ready {
+    print => guard(!locked) => append(lines, each(event.data, spawn(line) {
+      text = item.text
+      kind = item.style.kind
+    })) => trim(lines, 100)
+    load => clear(lines) => append(lines, each(linesOf, spawn(line) { text = item }))
+    login => guard(event.data.ok) => assign(name, event.data.user.name) => assign(copy, context.user.name)
+    reset => assign(ratio, 0.5) => assign(offset, -2) => assign(user, null) => assign(note, 'it\'s "quoted"\n')
+    tell => send(parent, told, 'hello')
+    clear => wipe
+  }
+
+  view {
+    <h1 title={'Say "hi"'} data-size={3} open={true}>{name}{' '}{null}</h1>
+    <p hidden={!locked}>{user.name}, {lines.length} lines</p>
+    <ul>{lines}</ul>
+  }
+}

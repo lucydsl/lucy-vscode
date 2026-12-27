@@ -24,6 +24,12 @@
 			"include": "#numbers"
 		},
 		{
+			"include": "#constants"
+		},
+		{
+			"include": "#not"
+		},
+		{
 			"include": "#blocks"
 		},
 		{
@@ -60,9 +66,19 @@
 			"include": "#symbols"
 		}
 	],
+	"injections": {
+		"L:meta.view.lucy meta.tag - meta.embedded.expression.lucy": {
+			"comment": "A value as a tag's attribute, title={'Say \"hi\"'} or hidden={!running}, is Lucy's, not an unquoted HTML value.",
+			"patterns": [
+				{
+					"include": "#view-value"
+				}
+			]
+		}
+	},
 	"repository": {
 		"view": {
-			"comment": "view { ... } in a machine and view(name) { ... } in a state: HTML, with Lucy's {key} and {part(name)} values in it.",
+			"comment": "view { ... } in a machine and view(name) { ... } in a state: HTML, with Lucy's values in it: {key}, a path, a negated key, a literal, and {part(name)}.",
 			"name": "meta.view.lucy",
 			"begin": "\\b(view)\\b(?:\\s*(\\()\\s*(\\w+)\\s*(\\)))?\\s*(\\{)",
 			"beginCaptures": {
@@ -99,7 +115,7 @@
 			]
 		},
 		"view-value": {
-			"comment": "{key} or {part(name)} in a view.",
+			"comment": "{key}, {user.name}, {!running}, {'text'}, {42}, {true} or {part(name)} in a view.",
 			"name": "meta.embedded.expression.lucy",
 			"begin": "\\{",
 			"beginCaptures": {
@@ -132,16 +148,34 @@
 					}
 				},
 				{
+					"include": "#strings"
+				},
+				{
+					"include": "#numbers"
+				},
+				{
+					"include": "#constants"
+				},
+				{
+					"include": "#not"
+				},
+				{
+					"match": "\\.",
+					"name": "punctuation.accessor.lucy"
+				},
+				{
 					"match": "\\w+",
 					"name": "variable.other.property.lucy"
 				}
 			]
 		},
 		"keywords": {
-			"patterns": [{
-				"name": "storage.modifier.lucy",
-				"match": "\\b(initial|final)\\b"
-			}]
+			"patterns": [
+				{
+					"name": "storage.modifier.lucy",
+					"match": "\\b(initial|final)\\b"
+				}
+			]
 		},
 		"event-declaration": {
 			"comment": "`event name` or `event name(Type)`. An event called event, `event => idle`, is a transition.",
@@ -166,9 +200,9 @@
 			}
 		},
 		"input-declaration": {
-			"comment": "`input name` or `input name(Type)`. An event called input, `input => idle`, is a transition.",
+			"comment": "`input name`, `input name(Type)`, either with a default, `= 'Untitled'` (the = and the literal are highlighted as anywhere else). An event called input, `input => idle`, is a transition.",
 			"name": "meta.input.declaration.lucy",
-			"match": "^\\s*(input)\\s+([A-Za-z_]\\w*)(?:\\s*(\\()\\s*([A-Za-z_]\\w*)\\s*(\\)))?(?=\\s*(?://.*)?$)",
+			"match": "^\\s*(input)\\s+([A-Za-z_]\\w*)(?:\\s*(\\()\\s*([A-Za-z_]\\w*)\\s*(\\)))?(?=\\s*(?:=(?!>)|//|$))",
 			"captures": {
 				"1": {
 					"name": "storage.type.lucy"
@@ -188,38 +222,33 @@
 			}
 		},
 		"spawn-values": {
-			"comment": "The values in a spawn's block, `name = value`: event.data, context.key, self and parent. A state or an event called self or parent is neither.",
+			"comment": "Values: paths of any depth from event, context or item (event.data.user.name, context.key, item.text), and self, parent and item after an =. A state or an event called self or parent is neither.",
 			"patterns": [
 				{
-					"match": "\\b(event)(\\.)(data)\\b",
+					"match": "\\b(event|context|item)((?:\\s*\\.\\s*[A-Za-z_]\\w*)+)",
 					"captures": {
 						"1": {
 							"name": "variable.language.lucy"
 						},
 						"2": {
-							"name": "punctuation.accessor.lucy"
-						},
-						"3": {
-							"name": "variable.other.property.lucy"
+							"patterns": [
+								{
+									"match": "(\\.)\\s*([A-Za-z_]\\w*)",
+									"captures": {
+										"1": {
+											"name": "punctuation.accessor.lucy"
+										},
+										"2": {
+											"name": "variable.other.property.lucy"
+										}
+									}
+								}
+							]
 						}
 					}
 				},
 				{
-					"match": "\\b(context)(\\.)([A-Za-z_]\\w*)",
-					"captures": {
-						"1": {
-							"name": "variable.language.lucy"
-						},
-						"2": {
-							"name": "punctuation.accessor.lucy"
-						},
-						"3": {
-							"name": "variable.other.property.lucy"
-						}
-					}
-				},
-				{
-					"match": "(=)\\s*(self|parent)\\b",
+					"match": "(=)\\s*(self|parent|item)\\b(?!\\s*\\.)",
 					"captures": {
 						"1": {
 							"name": "keyword.operator.assignment.lucy"
@@ -245,7 +274,7 @@
 			"patterns": [
 				{
 					"name": "constant.numeric.hex.lucy",
-					"match": "\\b([0-9]+m?s?)\\b",
+					"match": "(-?\\b[0-9]+(?:\\.[0-9]+)?(?:ms|m|s)?)\\b",
 					"captures": {
 						"1": {
 							"name": "storage.type.numeric.bigint.lucy"
@@ -418,10 +447,9 @@
 		},
 		"call-expression": {
 			"name": "meta.function.call.lucy",
-			
 			"patterns": [
 				{
-					"begin": "\\b(action|guard|assign|append|remove|spawn|send|on)(?=\\()",
+					"begin": "\\b(action|guard|assign|append|remove|clear|trim|each|spawn|send|on)(?=\\()",
 					"end": "(?<=\\))",
 					"beginCaptures": {
 						"1": {
@@ -453,13 +481,25 @@
 					"name": "variable.language.lucy"
 				},
 				{
-					"comment": "The data of a send: send(parent, removed, self).",
-					"match": "(?<=,)\\s*(self|parent)\\b",
+					"comment": "The data of a send, send(parent, removed, self), or the element in an each, item.",
+					"match": "(?<=[,(])\\s*(self|parent|item)\\b(?!\\s*\\.)",
 					"captures": {
 						"1": {
 							"name": "variable.language.lucy"
 						}
 					}
+				},
+				{
+					"include": "#strings"
+				},
+				{
+					"include": "#numbers"
+				},
+				{
+					"include": "#constants"
+				},
+				{
+					"include": "#not"
 				},
 				{
 					"include": "#spawn-values"
@@ -700,6 +740,24 @@
 		"special-events": {
 			"name": "variable.language.lucy",
 			"match": "(@entry|@exit)"
+		},
+		"constants": {
+			"comment": "Literals: true, false and null.",
+			"patterns": [
+				{
+					"name": "constant.language.boolean.lucy",
+					"match": "\\b(true|false)\\b"
+				},
+				{
+					"name": "constant.language.null.lucy",
+					"match": "\\bnull\\b"
+				}
+			]
+		},
+		"not": {
+			"comment": "!, the one operator, on a key or a path: guard(!done), hidden={!running}.",
+			"name": "keyword.operator.logical.lucy",
+			"match": "!(?=\\s*[A-Za-z_])"
 		}
 	},
 	"scopeName": "source.lucy"
