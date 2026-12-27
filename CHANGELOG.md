@@ -4,6 +4,13 @@ All notable changes to the "lucy-language" extension will be documented in this 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## 0.6.0
+
+- Highlight literals wherever a value goes: strings, numbers (`-1`, `2.5`), `true`, `false` and `null`, in calls, a spawn's or an invoke's block, and a view's braces.
+- Highlight paths of any depth (`event.data.user.name`, `context.user.name`, `item.text`), `!` (`guard(!done)`, `hidden={!running}`), and input defaults (`input label(string) = 'Untitled'`).
+- Highlight `clear(key)`, `trim(key, count)` and `append(key, each(source, spawn(...)))`, with `item`.
+- A Lucy value as a tag's attribute (`title={'Say "hi"'}`, `on:click={retry}`) is highlighted as Lucy, not as an unquoted HTML value.
+
 ## 0.5.0
 
 - Highlight views: `view { }` in a machine and `view(name) { }` in a state. The markup is highlighted as HTML, and its `{key}` and `{part(name)}` values as Lucy.
