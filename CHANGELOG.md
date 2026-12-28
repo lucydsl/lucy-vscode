@@ -4,6 +4,12 @@ All notable changes to the "lucy-language" extension will be documented in this 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## 0.7.0
+
+- Highlight `stop(key)` like the other built-in actions. A state called `stop` is still a name.
+- Values in a quoted attribute's text (`class="card card--{status} {focus}"`, liblucy 0.14's mixed attributes) are checked to highlight as Lucy, literals with braces in them (`{'{'}`) included.
+- A single-quoted string's closing quote had a JavaScript scope; it is Lucy's now.
+
 ## 0.6.0
 
 - Highlight literals wherever a value goes: strings, numbers (`-1`, `2.5`), `true`, `false` and `null`, in calls, a spawn's or an invoke's block, and a view's braces.
