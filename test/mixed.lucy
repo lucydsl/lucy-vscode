@@ -1,0 +1,17 @@
+// liblucy 0.14: values in a quoted attribute's text (mixed attributes),
+// and stop(key), while a state called stop is still a name.
+machine card {
+  action halt = stop(external)
+
+  initial state shown {
+    exit => stop(link) => stop
+  }
+
+  state stop {}
+
+  view {
+    <div class="card card--{status} {focus}" data-note='say "hi" {user.name}' title="{'{'}x{'}'}">
+      <a href="/u/{user.id}?tab={tab}&amp;page=2" on:click={go}>{user.name}</a>
+    </div>
+  }
+}

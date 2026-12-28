@@ -317,7 +317,7 @@
 			"end": "(\\')|((?:[^\\\\\\n])$)",
 			"endCaptures": {
 				"1": {
-					"name": "punctuation.definition.string.end.js"
+					"name": "punctuation.definition.string.end.lucy"
 				},
 				"2": {
 					"name": "invalid.illegal.newline.lucy"
@@ -449,7 +449,7 @@
 			"name": "meta.function.call.lucy",
 			"patterns": [
 				{
-					"begin": "\\b(action|guard|assign|append|remove|clear|trim|each|spawn|send|on)(?=\\()",
+					"begin": "\\b(action|guard|assign|append|remove|clear|trim|stop|each|spawn|send|on)(?=\\()",
 					"end": "(?<=\\))",
 					"beginCaptures": {
 						"1": {
