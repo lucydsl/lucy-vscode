@@ -4,6 +4,10 @@ All notable changes to the "lucy-language" extension will be documented in this 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## 0.9.0
+
+- Highlight liblucy 0.18's `is(state)` and `is(key, state)`: `is` before a `(` is a function name, in guards (`guard(is(tabs, js))`, `guard(!is(live.compiling))`) and in a view's values (`aria-selected={is(js)}`, `hidden={!is(files, lucy)}`). A state or event called `is` is still a name.
+
 ## 0.8.0
 
 - Highlight liblucy 0.15's `set:html={key}` and `ref:name`. An attribute name that starts with `on:`, `set:` or `ref:` is Lucy's, so its prefix is now a keyword (`keyword.other.attribute-prefix.lucy`) and the rest is the attribute's name. Other prefixes (`xlink:href`) are HTML's, as before.
