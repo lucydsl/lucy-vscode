@@ -144,7 +144,7 @@
 			]
 		},
 		"view-value": {
-			"comment": "{key}, {user.name}, {!running}, {'text'}, {42}, {true} or {part(name)} in a view.",
+			"comment": "{key}, {user.name}, {!running}, {is(js)}, {'text'}, {42}, {true} or {part(name)} in a view.",
 			"name": "meta.embedded.expression.lucy",
 			"begin": "\\{",
 			"beginCaptures": {
@@ -173,6 +173,15 @@
 						},
 						"4": {
 							"name": "punctuation.definition.parameters.end.lucy"
+						}
+					}
+				},
+				{
+					"comment": "is(js), is(tabs, js): a test of a state.",
+					"match": "\\b(is)\\s*(?=\\()",
+					"captures": {
+						"1": {
+							"name": "support.function.lucy"
 						}
 					}
 				},
@@ -478,7 +487,7 @@
 			"name": "meta.function.call.lucy",
 			"patterns": [
 				{
-					"begin": "\\b(action|guard|assign|append|remove|clear|trim|stop|each|spawn|send|on)(?=\\()",
+					"begin": "\\b(action|guard|assign|append|remove|clear|trim|stop|is|each|spawn|send|on)(?=\\()",
 					"end": "(?<=\\))",
 					"beginCaptures": {
 						"1": {

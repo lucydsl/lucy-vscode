@@ -1,0 +1,14 @@
+// liblucy 0.18: is(state) and is(key, state) in guards and a view.
+machine page {
+  initial state idle {
+    run => guard(is(tabs, js)) => guard(!is(live.compiling)) => running
+    is => is
+  }
+
+  state is {}
+
+  view {
+    <button aria-selected={is(idle)}>{is(idle)}</button>
+    <pre hidden={!is(files, lucy)}></pre>
+  }
+}
