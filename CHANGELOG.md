@@ -4,6 +4,11 @@ All notable changes to the "lucy-language" extension will be documented in this 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## 0.8.0
+
+- Highlight liblucy 0.15's `set:html={key}` and `ref:name`. An attribute name that starts with `on:`, `set:` or `ref:` is Lucy's, so its prefix is now a keyword (`keyword.other.attribute-prefix.lucy`) and the rest is the attribute's name. Other prefixes (`xlink:href`) are HTML's, as before.
+- In an `<svg>`, a Lucy value as an attribute (`viewBox={box}`, `on:click={pick}`) was an unquoted HTML value; it is Lucy's now, as in other tags.
+
 ## 0.7.0
 
 - Highlight `stop(key)` like the other built-in actions. A state called `stop` is still a name.
