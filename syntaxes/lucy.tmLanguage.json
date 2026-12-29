@@ -67,9 +67,20 @@
 		}
 	],
 	"injections": {
-		"L:meta.view.lucy meta.tag - meta.embedded.expression.lucy": {
-			"comment": "A value as a tag's attribute, title={'Say \"hi\"'} or hidden={!running}, is Lucy's, not an unquoted HTML value.",
+		"L:meta.view.lucy meta.tag - meta.embedded.expression.lucy, L:meta.view.lucy meta.attribute - meta.embedded.expression.lucy": {
+			"comment": "A value as a tag's attribute, title={'Say \"hi\"'} or hidden={!running}, is Lucy's, not an unquoted HTML value. In an <svg> the HTML grammar scopes an attribute as meta.attribute without meta.tag, so that is matched too.",
 			"patterns": [
+				{
+					"include": "#view-value"
+				}
+			]
+		},
+		"L:meta.view.lucy meta.tag - meta.attribute - meta.embedded.expression.lucy, L:meta.view.lucy meta.element.structure.svg.html - meta.attribute - meta.tag - meta.embedded.expression.lucy": {
+			"comment": "An attribute name that starts with on:, set: or ref: is Lucy's: on:click={go}, set:html={code}, ref:editor. Other prefixes, xlink:href, are HTML's. Its value is a #view-value, also in an <svg>, where the HTML grammar has no tag scope.",
+			"patterns": [
+				{
+					"include": "#lucy-attribute-name"
+				},
 				{
 					"include": "#view-value"
 				}
@@ -77,6 +88,24 @@
 		}
 	},
 	"repository": {
+		"lucy-attribute-name": {
+			"comment": "on:click, set:html or ref:editor in a view's tag, with the = after it if there is one; the value is a #view-value.",
+			"match": "(?<=\\s)((?:on|set|ref)(:))([A-Za-z][\\w-]*)(?=\\s*(?:=\\s*\\{|[\\s/>]|$))(?:\\s*(=))?",
+			"captures": {
+				"1": {
+					"name": "keyword.other.attribute-prefix.lucy"
+				},
+				"2": {
+					"name": "punctuation.separator.namespace.lucy"
+				},
+				"3": {
+					"name": "entity.other.attribute-name.html"
+				},
+				"4": {
+					"name": "punctuation.separator.key-value.html"
+				}
+			}
+		},
 		"view": {
 			"comment": "view { ... } in a machine and view(name) { ... } in a state: HTML, with Lucy's values in it: {key}, a path, a negated key, a literal, and {part(name)}.",
 			"name": "meta.view.lucy",

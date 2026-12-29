@@ -1,0 +1,17 @@
+// liblucy 0.15: set:html={key} and ref:name in a view. An attribute name
+// that starts with on:, set: or ref: is Lucy's, and its prefix is
+// highlighted as a keyword; other prefixes (xlink:href, xml:lang) are
+// HTML's. In an <svg> too, where Lucy values in attributes are Lucy's.
+machine cell {
+  initial state shown {
+    reset => action(focusEditor) => shown
+  }
+
+  view {
+    <pre class="code" set:html={code}></pre>
+    <div class="output" set:html={output.html}></div>
+    <textarea ref:editor value={text}></textarea>
+    <svg ref:diagram on:click={pick} viewBox={box}><g set:html={drawn}></g><use xlink:href="#icon"></use></svg>
+    <button ref:go on:click={reset} xml:lang="en">reset</button>
+  }
+}
